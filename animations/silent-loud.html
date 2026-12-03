@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loud vs. silent error animation (preview)</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fffaf6; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .preview-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+</style>
+
+<!-- ===== COPY FROM HERE: styles ===== -->
+<style>
+  .sle-fig { width: 100%; height: 100%; max-width: 560px; display: flex; flex-direction: column; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .sle-fig svg { width: 100%; flex: 1; min-height: 0; display: block; }
+  .sle-fig .sle-grow {
+    transform-box: view-box; transform-origin: 200px 140px;
+    transform: scale(0.15); opacity: 0;
+    transition: transform 0.9s cubic-bezier(.2,.8,.2,1), opacity 0.5s ease;
+  }
+  .sle-fig .sle-grow.on { transform: scale(1); opacity: 1; }
+  .sle-fig .sle-fade { opacity: 0; transition: opacity 0.5s ease; }
+  .sle-fig .sle-fade.on { opacity: 1; }
+  .sle-fig .sle-pop {
+    transform-box: fill-box; transform-origin: center;
+    transform: scale(0); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1);
+  }
+  .sle-fig .sle-pop.on { transform: scale(1); }
+  .sle-fig .sle-ring { transform-box: fill-box; transform-origin: center; opacity: 0; }
+  .sle-fig .sle-ring.on { animation: sle-pulse 1.6s ease-out infinite; }
+  @keyframes sle-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+  .sle-fig .sle-cap { transition: opacity 0.35s ease; }
+  .sle-fig .sle-replay {
+    display: block; margin: 0 8px 2px auto; background: none; border: none; cursor: pointer;
+    font: inherit; font-size: 15px; color: #5b6675; padding: 4px 0;
+  }
+  .sle-fig .sle-replay:hover { color: #1f3a5f; text-decoration: underline; }
+</style>
+<!-- ===== TO HERE ===== -->
+</head>
+<body>
+<div class="preview-wrap">
+
+<!-- ===== COPY FROM HERE: figure ===== -->
+<div class="sle-fig" id="sle-fig">
+  <svg viewBox="0 0 560 410" role="img" aria-label="Animation: a loud error changes the optimal answer, so a value check catches it. A silent error adds plans that are all worse, so the answer is unchanged, but SilentOR finds a witness plan the model allows and the rules forbid.">
+    <!-- legend -->
+    <rect x="330" y="22" width="16" height="12" fill="#ececec" stroke="#555" stroke-dasharray="3 2"/>
+    <text x="354" y="32" font-size="12" fill="#5b6675">plans the rules allow</text>
+    <rect x="330" y="44" width="16" height="12" fill="#b9bec6" stroke="#333"/>
+    <text x="354" y="54" font-size="12" fill="#5b6675">extra plans the AI model allows</text>
+
+    <!-- objective level at m -->
+    <line x1="40" y1="140" x2="530" y2="140" stroke="#b9c0ca" stroke-width="1.2" stroke-dasharray="6 5"/>
+    <text x="530" y="132" font-size="11" fill="#8a94a3" text-anchor="end">best answer of the correct model</text>
+
+    <!-- better-objective arrow -->
+    <line x1="200" y1="140" x2="200" y2="78" stroke="#1f3a5f" stroke-width="2"/>
+    <path d="M193,82 L200,68 L207,82 Z" fill="#1f3a5f"/>
+    <text x="190" y="84" font-size="12" fill="#5b6675" text-anchor="end">better</text>
+
+    <!-- loud error region (extends above the line) -->
+    <path id="sle-loud" class="sle-grow" d="M200,140 C220,110 245,93 270,97 C320,110 315,255 215,329 A95 95 0 0 0 200 140 Z"
+          fill="#b9bec6" stroke="#333" stroke-width="1.5"/>
+    <!-- silent error region (stays below the line) -->
+    <path id="sle-silent" class="sle-grow" d="M200,140 C290,140 335,190 328,250 C322,305 265,327 215,329 A95 95 0 0 0 200 140 Z"
+          fill="#b9bec6" stroke="#333" stroke-width="1.5"/>
+
+    <!-- what the rules allow -->
+    <circle cx="200" cy="235" r="95" fill="#ececec" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="200" y="232" font-size="13" fill="#5b6675" text-anchor="middle">allowed by</text>
+    <text x="200" y="249" font-size="13" fill="#5b6675" text-anchor="middle">the rules</text>
+
+    <!-- correct optimum m -->
+    <circle cx="200" cy="140" r="6" fill="#1f3a5f"/>
+    <text x="186" y="158" font-size="13" fill="#1f3a5f" text-anchor="end" font-style="italic">m</text>
+
+    <!-- loud: new optimum c -->
+    <g id="sle-c" class="sle-fade">
+      <circle class="sle-pop" cx="270" cy="97" r="6.5" fill="#333"/>
+      <text x="282" y="94" font-size="12" fill="#333">new best answer <tspan font-style="italic">c</tspan></text>
+      <text x="282" y="110" font-size="12" fill="#b54a2f" font-weight="700">answer changed → caught</text>
+    </g>
+
+    <!-- silent: same answer note -->
+    <g id="sle-same" class="sle-fade">
+      <text x="345" y="172" font-size="12" fill="#2a7a4a" font-weight="700">same answer ✓</text>
+      <text x="345" y="188" font-size="12" fill="#2a7a4a">value check passes</text>
+    </g>
+
+    <!-- silent: witness w -->
+    <g id="sle-w" class="sle-fade">
+      <circle class="sle-ring" id="sle-ring" cx="309" cy="262" r="6" fill="none" stroke="#2f6db5" stroke-width="2"/>
+      <circle class="sle-pop" id="sle-wdot" cx="309" cy="262" r="6" fill="#2f6db5"/>
+      <line x1="315" y1="267" x2="352" y2="296" stroke="#2f6db5" stroke-width="1.2"/>
+      <text x="356" y="300" font-size="13" fill="#2f6db5" font-weight="700">witness <tspan font-style="italic">w</tspan></text>
+      <text x="356" y="316" font-size="11" fill="#5b6675">the AI model allows it,</text>
+      <text x="356" y="330" font-size="11" fill="#5b6675">the rules forbid it</text>
+    </g>
+
+    <!-- caption -->
+    <g class="sle-cap" id="sle-cap">
+      <text id="sle-cap1" x="20" y="372" font-size="15" fill="#1f3a5f" font-weight="700"></text>
+      <text id="sle-cap2" x="20" y="394" font-size="12.5" fill="#5b6675"></text>
+    </g>
+  </svg>
+  <button class="sle-replay" type="button">Replay</button>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('sle-fig');
+  if (!root) return;
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var loud = $('sle-loud'), silent = $('sle-silent'), c = $('sle-c'), same = $('sle-same'),
+      w = $('sle-w'), ring = $('sle-ring'), cap = $('sle-cap'), cap1 = $('sle-cap1'), cap2 = $('sle-cap2');
+  var pops = root.querySelectorAll('.sle-pop');
+  var timers = [];
+
+  var captions = {
+    start:  ['A correct model', 'The best answer, m, sits at the edge of what the rules allow.'],
+    loud:   ['Loud error: the answer changes', 'The AI model allows extra plans that beat m, so checking the answer catches it.'],
+    silent: ['Silent error: the answer stays the same', 'The extra plans are all worse than m, so checking the answer misses it.'],
+    witness:['SilentOR finds the witness', 'A solver searches for a plan the AI model allows but the rules forbid.']
+  };
+
+  function on(el, yes) { el.classList.toggle('on', !!yes); }
+  function popAll(group, yes) { group.querySelectorAll('.sle-pop').forEach(function (p) { on(p, yes); }); }
+  function caption(key, animate) {
+    if (!animate) { cap1.textContent = captions[key][0]; cap2.textContent = captions[key][1]; cap.style.opacity = 1; return; }
+    cap.style.opacity = 0;
+    timers.push(setTimeout(function () {
+      cap1.textContent = captions[key][0]; cap2.textContent = captions[key][1]; cap.style.opacity = 1;
+    }, 350));
+  }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    [loud, silent, c, same, w, ring].forEach(function (el) { on(el, false); });
+    pops.forEach(function (p) { on(p, false); });
+    caption('start', false);
+  }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  function play() {
+    reset();
+    at(1500, function () { caption('loud', true); on(loud, true); });
+    at(2300, function () { on(c, true); popAll(c, true); });
+    at(5600, function () { on(loud, false); on(c, false); popAll(c, false); caption('silent', true); });
+    at(6300, function () { on(silent, true); });
+    at(7200, function () { on(same, true); });
+    at(10000, function () { on(same, false); caption('witness', true); on(w, true); popAll(w, true); });
+    at(10500, function () { on(ring, true); });
+  }
+
+  function showFinal() {
+    reset();
+    on(silent, true); on(w, true); popAll(w, true); caption('witness', false);
+  }
+
+  root.querySelector('.sle-replay').addEventListener('click', play);
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { showFinal(); return; }
+
+  reset();
+  var io = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { play(); io.disconnect(); }
+  }, { threshold: 0.4 });
+  io.observe(root);
+})();
+</script>
+<!-- ===== TO HERE ===== -->
+
+</div>
+</body>
+</html>
