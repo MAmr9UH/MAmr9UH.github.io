@@ -62,9 +62,13 @@
     <!-- loud error region (extends above the line) -->
     <path id="sle-loud" class="sle-grow" d="M200,140 C220,110 245,93 270,97 C320,110 315,255 215,329 A95 95 0 0 0 200 140 Z"
           fill="#b9bec6" stroke="#333" stroke-width="1.5"/>
-    <!-- silent error region (stays below the line) -->
-    <path id="sle-silent" class="sle-grow" d="M200,140 C290,140 335,190 328,250 C322,305 265,327 215,329 A95 95 0 0 0 200 140 Z"
-          fill="#b9bec6" stroke="#333" stroke-width="1.5"/>
+    <!-- silent error region (stays below the line); only its outer edge is outlined -->
+    <g id="sle-silent" class="sle-grow">
+      <path d="M200,140 C290,140 335,190 328,250 C322,305 265,327 215,329 A95 95 0 0 0 200 140 Z"
+            fill="#b9bec6"/>
+      <path d="M200,140 C290,140 335,190 328,250 C322,305 265,327 215,329"
+            fill="none" stroke="#333" stroke-width="1.5"/>
+    </g>
 
     <!-- what the rules allow -->
     <circle cx="200" cy="235" r="95" fill="#ececec" stroke="#555" stroke-width="1.5" stroke-dasharray="6 4"/>
@@ -73,7 +77,7 @@
 
     <!-- correct optimum m -->
     <circle cx="200" cy="140" r="6" fill="#1f3a5f"/>
-    <text x="186" y="158" font-size="13" fill="#1f3a5f" text-anchor="end" font-style="italic">m</text>
+    <text x="186" y="158" font-size="12" fill="#1f3a5f" text-anchor="end">optimal value</text>
 
     <!-- loud: new optimum c -->
     <g id="sle-c" class="sle-fade">
@@ -118,9 +122,9 @@
   var timers = [];
 
   var captions = {
-    start:  ['A correct model', 'The best answer, m, sits at the edge of what the rules allow.'],
-    loud:   ['Loud error: the answer changes', 'The AI model allows extra plans that beat m, so checking the answer catches it.'],
-    silent: ['Silent error: the answer stays the same', 'The extra plans are all worse than m, so checking the answer misses it.'],
+    start:  ['A correct model', 'The optimal value sits at the edge of what the rules allow.'],
+    loud:   ['Loud error: the answer changes', 'The AI model allows extra plans that beat the optimal value, so checking the answer catches it.'],
+    silent: ['Silent error: the answer stays the same', 'The extra plans are all worse than the optimal value, so checking the answer misses it.'],
     witness:['Silent error: the answer stays the same', 'SilentOR finds a witness: a plan the AI model allows but the rules forbid.']
   };
 
