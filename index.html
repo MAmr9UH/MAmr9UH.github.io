@@ -50,7 +50,7 @@
     <div>
       <h3>Right Answer, Wrong Model: Verifying LLM-Generated Optimization Models</h3>
       <p class="by">Sole author · Independent research · Under review, ICLR 2027</p>
-      <p>Language models can write optimization models that reach the right optimal value while breaking a stated rule. Across 7 models and 40 problems, 14.9% of objective-matching outputs had such silent errors. SilentOR turns each requirement into a solver check and searches for a witness: a plan the model allows but the rules forbid. It raised precision from 66.4% to 96.2%.</p>
+      <p>Optimization models sometimes reach the right optimal value while breaking a stated rule, so an optimal value alone doesn’t prove the model is correct. I built SilentOR, a tool that checks each rule separately and uses a solver to find a counterexample: a plan the model allows but the rule forbids. Compared with an LLM-only baseline using the same model, it raised precision from 66.4% to 96.2%.</p>
       <div class="more"><a href="#">Paper (PDF)</a></div>
     </div>
     <div class="fig animation-fig"><iframe src="animations/silent-loud.html?v=4" title="SilentOR: loud versus silent optimization errors" loading="lazy"></iframe></div>
