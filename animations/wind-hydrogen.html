@@ -29,6 +29,10 @@
   .wst-fig .wst-panel.on .wst-bar.b2 { transition-delay: 0.8s; }
   .wst-fig .wst-panel.on .wst-bar.b3 { transition-delay: 1.2s; }
   .wst-fig .wst-panel.on .wst-bar.b4 { transition-delay: 1.6s; }
+  .wst-fig .wst-tbar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 0.9s cubic-bezier(.2,.8,.2,1); }
+  .wst-fig .wst-tbar.grow { transform: scaleX(1); }
+  .wst-fig .wst-tlab, .wst-fig .wst-hl, #wst-tnote, #wst-r1lab, #wst-r2lab, #wst-pct { transition: opacity 0.4s ease; }
+  .wst-fig #wst-merc { transition: height 0.9s ease, y 0.9s ease; }
   .wst-fig .wst-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
   .wst-fig .wst-dots { display: flex; gap: 8px; }
   .wst-fig .wst-dot {
@@ -120,48 +124,56 @@
   <div class="wst-panel" data-step="1">
   <svg viewBox="0 0 560 400" role="img" aria-label="Energy lost per year falls from 2,663 MWh at 55 degrees to 2,287 MWh at 85 degrees, and annual profit rises from 407.7 to 421.7 kEUR. A transient temperature check finds the fixed 85 degree assumption overstates profit by only about 0.7%.">
     <text x="20" y="34" font-size="17" fill="#1f3a5f" font-weight="700">Warmer stacks waste less energy</text>
-    <g class="wst-anim">
-      <text x="110" y="92" font-size="12" fill="#5b6675">energy lost per year</text>
-      <text x="530" y="92" font-size="12" fill="#5b6675" text-anchor="end">annual profit</text>
-      <text x="100" y="120" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">55 °C</text>
-      <rect class="wst-bar" x="110" y="104" width="240.0" height="22" rx="3" fill="#c6d6ee"/>
-      <text class="wst-late" x="356.0" y="120" font-size="11.5" fill="#5b6675">2,663 MWh</text>
-      <text class="wst-late" x="530" y="120" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">407.7 kEUR</text>
-      <text x="100" y="158" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">70 °C</text>
-      <rect class="wst-bar b2" x="110" y="142" width="221.7" height="22" rx="3" fill="#a3bde3"/>
-      <text class="wst-late" x="337.7" y="158" font-size="11.5" fill="#5b6675">2,460 MWh</text>
-      <text class="wst-late" x="530" y="158" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">414.8 kEUR</text>
-      <text x="100" y="196" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">75 °C</text>
-      <rect class="wst-bar b3" x="110" y="180" width="216.6" height="22" rx="3" fill="#6f98d1"/>
-      <text class="wst-late" x="332.6" y="196" font-size="11.5" fill="#5b6675">2,403 MWh</text>
-      <text class="wst-late" x="530" y="196" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">417.0 kEUR</text>
-      <text x="100" y="234" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">85 °C</text>
-      <rect class="wst-bar b4" x="110" y="218" width="206.2" height="22" rx="3" fill="#2f6db5"/>
-      <text class="wst-late" x="322.2" y="234" font-size="11.5" fill="#5b6675">2,287 MWh</text>
-      <text class="wst-late" x="530" y="234" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">421.7 kEUR</text>
-      <text class="wst-late l2" x="110" y="276" font-size="11.5" fill="#b54a2f">A transient temperature check finds fixed 85 °C overstates profit by only ≈0.7%.</text>
-    </g>
-    <text x="20" y="322" font-size="13" fill="#1f3a5f">A warmer stack loses less energy, so the same hydrogen needs less power.</text>
-    <text x="20" y="341" font-size="13" fill="#1f3a5f">Profit rises from 407.7 kEUR at 55 °C to 421.7 kEUR at 85 °C.</text>
+    <text x="110" y="92" font-size="12" fill="#5b6675">energy lost per year</text>
+    <text x="530" y="92" font-size="12" fill="#5b6675" text-anchor="end">annual profit</text>
+    <!-- thermometer -->
+    <rect x="30" y="96" width="14" height="168" rx="7" fill="#ffffff" stroke="#b9c0ca" stroke-width="1.5"/>
+    <rect id="wst-merc" x="34" y="262" width="6" height="0" rx="3" fill="#b54a2f"/>
+    <circle cx="37" cy="276" r="12" fill="#b54a2f"/>
+    <text id="wst-temp" x="37" y="304" font-size="12" fill="#b54a2f" font-weight="700" text-anchor="middle">55 °C</text>
+    <rect class="wst-hl" data-i="0" x="60" y="98" width="480" height="34" rx="6" fill="#2f6db5" opacity="0"/>
+    <text x="100" y="120" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">55 °C</text>
+    <rect class="wst-tbar" data-i="0" x="110" y="104" width="240.0" height="22" rx="3" fill="#c6d6ee"/>
+    <text class="wst-tlab" data-i="0" x="356.0" y="120" font-size="11.5" fill="#5b6675" opacity="0">2,663 MWh</text>
+    <text class="wst-tlab" data-i="0" x="530" y="120" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end" opacity="0">407.7 kEUR</text>
+    <rect class="wst-hl" data-i="1" x="60" y="136" width="480" height="34" rx="6" fill="#2f6db5" opacity="0"/>
+    <text x="100" y="158" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">70 °C</text>
+    <rect class="wst-tbar" data-i="1" x="110" y="142" width="221.7" height="22" rx="3" fill="#a3bde3"/>
+    <text class="wst-tlab" data-i="1" x="337.7" y="158" font-size="11.5" fill="#5b6675" opacity="0">2,460 MWh</text>
+    <text class="wst-tlab" data-i="1" x="530" y="158" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end" opacity="0">414.8 kEUR</text>
+    <rect class="wst-hl" data-i="2" x="60" y="174" width="480" height="34" rx="6" fill="#2f6db5" opacity="0"/>
+    <text x="100" y="196" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">75 °C</text>
+    <rect class="wst-tbar" data-i="2" x="110" y="180" width="216.6" height="22" rx="3" fill="#6f98d1"/>
+    <text class="wst-tlab" data-i="2" x="332.6" y="196" font-size="11.5" fill="#5b6675" opacity="0">2,403 MWh</text>
+    <text class="wst-tlab" data-i="2" x="530" y="196" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end" opacity="0">417.0 kEUR</text>
+    <rect class="wst-hl" data-i="3" x="60" y="212" width="480" height="34" rx="6" fill="#2f6db5" opacity="0"/>
+    <text x="100" y="234" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">85 °C</text>
+    <rect class="wst-tbar" data-i="3" x="110" y="218" width="206.2" height="22" rx="3" fill="#2f6db5"/>
+    <text class="wst-tlab" data-i="3" x="322.2" y="234" font-size="11.5" fill="#5b6675" opacity="0">2,287 MWh</text>
+    <text class="wst-tlab" data-i="3" x="530" y="234" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end" opacity="0">421.7 kEUR</text>
+    <text id="wst-tnote" x="110" y="276" font-size="11.5" fill="#b54a2f" opacity="0">A transient temperature check finds fixed 85 °C overstates profit by only ≈0.7%.</text>
+    <text x="20" y="342" font-size="13" fill="#1f3a5f">A warmer stack loses less energy, so the same hydrogen needs less power.</text>
+    <text x="20" y="361" font-size="13" fill="#1f3a5f">Profit rises from 407.7 kEUR at 55 °C to 421.7 kEUR at 85 °C.</text>
   </svg>
   </div>
   <div class="wst-panel" data-step="2">
-  <svg viewBox="0 0 560 400" role="img" aria-label="Annual profit rises from 404.9 to 421.7 kEUR, plus 4.2%, with standby. With 12 loss segments the standby model solved to optimality in 741 seconds, while the on/off model hit the 3,600 second limit at a 0.66% gap.">
+  <svg viewBox="0 0 560 400" role="img" aria-label="With 12 loss segments the standby model solved to optimality in 741 seconds, while the on/off model hit the 3,600 second limit at a 0.66% gap. Annual profit rises from 404.9 to 421.7 kEUR, plus 4.2%, with standby.">
     <text x="20" y="34" font-size="17" fill="#1f3a5f" font-weight="700">Standby pays off, and solves faster</text>
-    <g class="wst-anim">
-      <text x="110" y="88" font-size="12" fill="#5b6675">Annual profit, on/off → with standby</text>
-      <text x="110" y="124" font-size="26" fill="#1f3a5f" font-weight="700">404.9 → 421.7 kEUR</text>
-      <text class="wst-late" x="410" y="124" font-size="26" fill="#2f6db5" font-weight="700">+4.2%</text>
-      <text x="110" y="172" font-size="12" fill="#5b6675">Time to solve (12 loss segments)</text>
-      <text x="110" y="194" font-size="11.5" fill="#1f3a5f" font-weight="700">On/off only</text>
-      <rect class="wst-bar" x="110" y="200" width="380" height="20" rx="3" fill="#d5d9df"/>
-      <text class="wst-late" x="486" y="214" font-size="11" fill="#5b6675" text-anchor="end">hit 3,600 s limit, 0.66% gap</text>
-      <text x="110" y="244" font-size="11.5" fill="#1f3a5f" font-weight="700">With standby</text>
-      <rect class="wst-bar b2" x="110" y="250" width="78" height="20" rx="3" fill="#2f6db5"/>
-      <text class="wst-late l2" x="196" y="264" font-size="11.5" fill="#2f6db5" font-weight="700">741 s, solved to optimality</text>
-    </g>
-    <text x="20" y="322" font-size="13" fill="#1f3a5f">On Danish wind data and day-ahead prices, standby raised annual profit</text>
-    <text x="20" y="341" font-size="13" fill="#1f3a5f">by 4.2%, and its model solved to optimality within the time limit.</text>
+    <text x="110" y="84" font-size="12" fill="#5b6675">Solver race, 12 loss segments</text>
+    <text id="wst-clock" x="490" y="84" font-size="14" fill="#1f3a5f" font-weight="700" text-anchor="end">0 s</text>
+    <text x="110" y="108" font-size="11.5" fill="#1f3a5f" font-weight="700">On/off only</text>
+    <rect x="110" y="114" width="380" height="20" rx="3" fill="#eef0f3"/>
+    <rect id="wst-r1" x="110" y="114" width="0" height="20" rx="3" fill="#b9c0ca"/>
+    <text id="wst-r1lab" x="486" y="128" font-size="11" fill="#b54a2f" font-weight="700" text-anchor="end" opacity="0">time limit hit, still 0.66% from optimal</text>
+    <text x="110" y="158" font-size="11.5" fill="#1f3a5f" font-weight="700">With standby</text>
+    <rect x="110" y="164" width="380" height="20" rx="3" fill="#eef0f3"/>
+    <rect id="wst-r2" x="110" y="164" width="0" height="20" rx="3" fill="#2f6db5"/>
+    <text id="wst-r2lab" x="196" y="178" font-size="11.5" fill="#2f6db5" font-weight="700" opacity="0">✓ 741 s, solved to optimality</text>
+    <text x="110" y="226" font-size="12" fill="#5b6675">Annual profit, on/off → with standby</text>
+    <text x="110" y="262" font-size="26" fill="#1f3a5f" font-weight="700">404.9 → <tspan id="wst-profit">404.9</tspan> kEUR</text>
+    <text id="wst-pct" x="420" y="262" font-size="26" fill="#2f6db5" font-weight="700" opacity="0">+4.2%</text>
+    <text x="20" y="342" font-size="13" fill="#1f3a5f">On Danish wind data and day-ahead prices, standby raised annual profit</text>
+    <text x="20" y="361" font-size="13" fill="#1f3a5f">by 4.2%, and its model solved to optimality within the time limit.</text>
   </svg>
   </div>
   <div class="wst-nav">
@@ -285,13 +297,74 @@
   if (!root) return;
   var panels = root.querySelectorAll('.wst-panel'), dots = root.querySelectorAll('.wst-dot');
   var t = null, auto = true;
+
+  // ---- scene 2: temperature sweep; scene 3: solver race ----
+  var temps = [55, 70, 75, 85], sceneTimers = [], raf2 = null;
+  function q(sel) { return root.querySelectorAll(sel); }
+  function later(fn, ms) { sceneTimers.push(setTimeout(fn, ms)); }
+  function clearScenes() { sceneTimers.forEach(clearTimeout); sceneTimers = []; if (raf2) cancelAnimationFrame(raf2); }
+  function setMerc(T) {
+    var h = 20 + (T - 55) / 30 * 140, m = root.querySelector('#wst-merc');
+    m.setAttribute('height', h); m.setAttribute('y', 266 - h);
+    root.querySelector('#wst-temp').textContent = T + ' °C';
+  }
+  function tempScene(final) {
+    q('.wst-tbar').forEach(function (b) { b.classList.toggle('grow', !!final); });
+    q('.wst-tlab').forEach(function (b) { b.style.opacity = final ? 1 : 0; });
+    q('.wst-hl').forEach(function (b) { b.style.opacity = 0; });
+    root.querySelector('#wst-tnote').style.opacity = final ? 1 : 0;
+    setMerc(final ? 85 : 55);
+    if (final) return;
+    temps.forEach(function (T, i) {
+      later(function () {
+        setMerc(T);
+        q('.wst-hl').forEach(function (b) { b.style.opacity = +b.dataset.i === i ? 0.08 : 0; });
+        q('.wst-tbar[data-i="' + i + '"]').forEach(function (b) { b.classList.add('grow'); });
+        later(function () { q('.wst-tlab[data-i="' + i + '"]').forEach(function (b) { b.style.opacity = 1; }); }, 700);
+      }, 400 + i * 1300);
+    });
+    later(function () { root.querySelector('#wst-tnote').style.opacity = 1; }, 400 + 4 * 1300 + 300);
+  }
+  function raceScene(final) {
+    var r1 = root.querySelector('#wst-r1'), r2 = root.querySelector('#wst-r2'), clock = root.querySelector('#wst-clock'),
+        l1 = root.querySelector('#wst-r1lab'), l2 = root.querySelector('#wst-r2lab'),
+        prof = root.querySelector('#wst-profit'), pct = root.querySelector('#wst-pct');
+    function draw(sec) {
+      r1.setAttribute('width', (380 * sec / 3600).toFixed(1));
+      r2.setAttribute('width', (380 * Math.min(sec, 741) / 3600).toFixed(1));
+      clock.textContent = Math.round(sec).toLocaleString('en-US') + ' s';
+      l2.style.opacity = sec >= 741 ? 1 : 0;
+      l1.style.opacity = sec >= 3600 ? 1 : 0;
+    }
+    function profit(p) { prof.textContent = (404.9 + (421.7 - 404.9) * p).toFixed(1); pct.style.opacity = p >= 1 ? 1 : 0; }
+    if (final) { draw(3600); profit(1); return; }
+    draw(0); profit(0);
+    var start = null, dur = 5200;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start - 400) / dur, 1);
+      draw(Math.max(p, 0) * 3600);
+      if (p < 1) { raf2 = requestAnimationFrame(step); return; }
+      var s2 = null;
+      function step2(ts2) {
+        if (s2 === null) s2 = ts2;
+        var k = Math.min((ts2 - s2) / 1100, 1);
+        profit(1 - Math.pow(1 - k, 3));
+        if (k < 1) raf2 = requestAnimationFrame(step2);
+      }
+      raf2 = requestAnimationFrame(step2);
+    }
+    raf2 = requestAnimationFrame(step);
+  }
   function go(i) {
     if (t) clearTimeout(t);
     panels.forEach(function (p, k) { p.classList.toggle('on', k === i); });
     dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    clearScenes();
     if (i !== 0) root._wsStop();
     if (i === 0 && auto) root._wsStart(function () { go(1); });
-    if (i === 1 && auto) t = setTimeout(function () { go(2); }, 6500);
+    if (i === 1) { tempScene(false); if (auto) t = setTimeout(function () { go(2); }, 8200); }
+    if (i === 2) raceScene(false);
   }
   dots.forEach(function (d, k) {
     d.addEventListener('click', function () {
@@ -301,15 +374,7 @@
   });
   root.querySelector('.wst-replay').addEventListener('click', function () { auto = true; go(0); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) { auto = false; root._wsFinal(); return; }
+  if (reduce || !('IntersectionObserver' in window)) { auto = false; root._wsFinal(); tempScene(true); raceScene(true); return; }
   var io = new IntersectionObserver(function (entries) {
     if (entries[0].isIntersecting) { go(0); io.disconnect(); }
   }, { threshold: 0.4 });
-  io.observe(root);
-})();
-</script>
-<!-- ===== TO HERE ===== -->
-
-</div>
-</body>
-</html>
