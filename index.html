@@ -40,7 +40,7 @@
       <summary><span class="typewriter-question">Okay, too many fancy terms. What does that actually mean?</span></summary>
       <div class="explanation-body">
         <p>Many real-world decisions, from scheduling power plants to routing deliveries, are made with optimization models: math that states a goal and the rules a plan must follow. Solvers are already very good at finding the best plan once the model is written. But writing the model takes experts, so people increasingly ask language models to write it from a plain-English description.</p>
-        <p>The catch is that a language model can drop a rule and still reach the right answer. Instead of trusting the final number, I use a solver to check each rule separately and turn every mistake it finds into feedback that steers and trains the language model. I also train models on past solves to help solvers find correct plans faster.</p>
+        <p>The catch is that a language model can drop a rule and still reach the right answer. Instead of trusting the final number, we need better ways to verify that every rule is actually followed, and to use what verification finds to make language models more reliable. I also work on making these models faster to solve, so correct plans arrive in time to be used.</p>
       </div>
     </details>
   </section>
