@@ -179,7 +179,7 @@
     function (final) { // penalty QUBO stuck
       info(true); $('qc-chart').setAttribute('opacity', 0);
       head('Why the penalty QUBO gets stuck', '96 burnt · 97 fresh assemblies',
-        'The penalty-QUBO annealing that solved the 37-cell core builds checkerboard', 'patches that do not line up here. Fixing a seam breaks the constraints first, so it stalls.');
+        '', '');
       notes('Penalty-QUBO annealing: 25', 'optimum: 0', 'red rings mark the seams');
       $('qc-note2').setAttribute('fill', '#2a7a4a');
       setCount(layout(D.trace[D.trace.length - 1][1]));
