@@ -40,8 +40,8 @@
     <details class="research-explanation">
       <summary><span class="typewriter-question">Okay, too many fancy terms. What does that actually mean?</span></summary>
       <div class="explanation-body">
-        <p>Picture a delivery company that asks an AI to plan tomorrow's routes. The AI writes down the rules, like "each truck carries at most 2 tons" and "every driver gets a lunch break," then a solver finds the cheapest plan. The cost looks right, so the plan goes out.</p>
-        <p>But the AI quietly dropped the lunch-break rule. The plan is cheap only because it's illegal, and nobody notices until drivers complain. In my tests, about 1 in 7 AI plans with the "right" answer had a hidden mistake like this. I build tools that catch them before the plan goes out, and I use those catches to steer and train AI to get the rules right. The same problem shows up in power grids, where a broken rule can mean overloaded equipment instead of a tired driver.</p>
+        <p>Many real-world decisions, from scheduling power plants to routing deliveries, are made with optimization models: math that states a goal and the rules a plan must follow. Solvers are already very good at finding the best plan once the model is written. But writing the model takes experts, so people increasingly ask language models to write it from a plain-English description.</p>
+        <p>The catch is that a language model can drop a rule and still reach the right answer. Instead of trusting the final number, I use a solver to check each rule separately and turn every mistake it finds into feedback that steers and trains the language model. I also train models on past solves to help solvers find correct plans faster.</p>
       </div>
     </details>
   </section>
