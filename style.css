@@ -153,6 +153,9 @@ body.dark .page{animation:inkIn 1.1s ease-out .15s both}
   overflow:visible;
   background:transparent;
 }
+.entry.featured-project.reactor-project .animation-fig{
+  aspect-ratio:560/470;
+}
 @media(max-width:1050px){
   .entry.featured-project{grid-template-columns:1fr;gap:20px}
   .entry.featured-project .animation-fig{width:min(100%,760px);justify-self:center;transform:none}
