@@ -144,7 +144,7 @@ body.dark .page{animation:inkIn 1.1s ease-out .15s both}
   align-items:center;
 }
 .entry.featured-project .animation-fig{
-  width:90%;
+  width:96%;
   justify-self:end;
   transform:translateX(36px);
   aspect-ratio:560/438;
