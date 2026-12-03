@@ -121,9 +121,9 @@ body.dark .page{animation:inkIn 1.1s ease-out .15s both}
   border-right:2px solid var(--navy);
   font-size:18px;
   font-weight:600;
-  animation:typeQuestion 2.4s steps(42,end) both,questionCursor .75s step-end 4;
+  animation:typeQuestion 2.4s steps(39,end) both,questionCursor .75s step-end 4;
 }
-@keyframes typeQuestion{from{width:0}to{width:42ch}}
+@keyframes typeQuestion{from{width:0}to{width:39ch}}
 @keyframes questionCursor{50%{border-color:transparent}}
 @media(max-width:480px){.typewriter-question{font-size:15px}}
 @media(prefers-reduced-motion:reduce){
