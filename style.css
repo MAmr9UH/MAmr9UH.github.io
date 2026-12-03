@@ -134,3 +134,8 @@ body.dark .page{animation:inkIn 1.1s ease-out .15s both}
   .typewriter-question{clip-path:none;animation:none}
   .research-explanation[open] .explanation-body{animation:none}
 }
+
+
+/* Interactive SilentOR project figure */
+.fig iframe{width:100%;height:100%;border:0;display:block;background:var(--page-bg)}
+.fig.animation-fig{aspect-ratio:4/3}
