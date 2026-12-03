@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind to Hydrogen story animation (preview)</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fffaf6; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .preview-wrap { width: 100%; height: 100%; }
+</style>
+
+<!-- ===== COPY FROM HERE: styles ===== -->
+<style>
+  .wst-fig { width: 100%; height: 100%; max-width: none; display: flex; flex-direction: column; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .wst-fig svg { width: 100%; height: auto; display: block; }
+  .wst-fig .ws-flow { stroke-dasharray: 5 9; animation: ws-move 0.9s linear infinite; transition: opacity 0.35s ease, stroke-width 0.35s ease; }
+  @keyframes ws-move { to { stroke-dashoffset: -14; } }
+  .wst-fig .ws-node { transition: fill 0.35s ease; }
+  .wst-fig .ws-cap { transition: opacity 0.3s ease; }
+  @media (prefers-reduced-motion: reduce) { .wst-fig .ws-flow { animation: none; } }
+  .wst-fig .wst-panel { display: none; flex: 1; min-height: 0; }
+  .wst-fig .wst-panel.on { display: block; animation: wst-in 0.45s ease; }
+  @keyframes wst-in { from { opacity: 0; } to { opacity: 1; } }
+  .wst-fig .wst-late { opacity: 0; }
+  .wst-fig .wst-panel.on .wst-late { transition: opacity 0.5s ease 1.8s; opacity: 1; }
+  .wst-fig .wst-panel.on .wst-late.l2 { transition-delay: 2.4s; }
+  .wst-fig .wst-bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+  .wst-fig .wst-panel.on .wst-bar { transition: transform 1.2s cubic-bezier(.2,.8,.2,1) 0.4s; transform: scaleX(1); }
+  .wst-fig .wst-panel.on .wst-bar.b2 { transition-delay: 0.8s; }
+  .wst-fig .wst-panel.on .wst-bar.b3 { transition-delay: 1.2s; }
+  .wst-fig .wst-panel.on .wst-bar.b4 { transition-delay: 1.6s; }
+  .wst-fig .wst-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+  .wst-fig .wst-dots { display: flex; gap: 8px; }
+  .wst-fig .wst-dot {
+    width: 24px; height: 24px; border-radius: 50%; border: none; cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 700; background: #e3e6ea; color: #5b6675;
+  }
+  .wst-fig .wst-dot.on { background: #2f6db5; color: #ffffff; }
+  .wst-fig .wst-replay { background: none; border: none; cursor: pointer; font: inherit; font-size: 15px; color: #5b6675; padding: 4px 0; }
+  .wst-fig .wst-replay:hover { color: #1f3a5f; text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    .wst-fig .wst-panel.on { animation: none; }
+    .wst-fig .wst-panel.on .wst-late, .wst-fig .wst-panel.on .wst-bar { transition: none; }
+  }
+</style>
+<!-- ===== TO HERE ===== -->
+</head>
+<body>
+<div class="preview-wrap">
+
+<!-- ===== COPY FROM HERE: figure ===== -->
+<div class="wst-fig" id="wst-fig">
+  <div class="wst-panel on" data-step="0">
+  <svg viewBox="0 0 560 400" role="img" aria-label="Animated schematic of a wind-powered electrolyzer over an illustrative day: wind powers the electrolyzer and surplus is sold to the grid; during a short dip the electrolyzer waits in standby; during a long lull it turns off and hydrogen storage covers demand; when wind returns it restarts.">
+    <!-- clock + legend -->
+    <text x="20" y="26" font-size="12" fill="#5b6675">A day in operation · illustrative, simplified</text>
+    <text id="ws-clock" x="540" y="30" font-size="22" fill="#1f3a5f" font-weight="700" text-anchor="end">00:00</text>
+
+    <!-- edges (flows) -->
+    <path id="ws-e-we" class="ws-flow" d="M112,98 C170,98 190,150 222,156" fill="none" stroke="#3a9a5b" stroke-width="3"/>
+    <path id="ws-e-sell" class="ws-flow" d="M70,132 L70,222" fill="none" stroke="#b54a2f" stroke-width="3"/>
+    <path id="ws-e-buy" class="ws-flow" d="M112,256 C170,256 190,200 222,192" fill="none" stroke="#2f6db5" stroke-width="3"/>
+    <path id="ws-e-es" class="ws-flow" d="M338,174 L392,174" fill="none" stroke="#1f3a5f" stroke-width="3"/>
+    <path id="ws-e-sd" class="ws-flow" d="M448,174 L500,174" fill="none" stroke="#1f3a5f" stroke-width="3"/>
+    <g font-size="10.5" font-weight="700">
+      <text x="78" y="182" fill="#b54a2f">sell</text>
+      <text x="160" y="120" fill="#3a9a5b">wind</text>
+      <text x="160" y="246" fill="#2f6db5">buy</text>
+    </g>
+
+    <!-- wind farm -->
+    <g transform="translate(70,92)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#5b6675" stroke-width="3"/>
+      <g id="ws-rotor">
+        <path d="M0,0 L-3,-28 L3,-28 Z" fill="#5b6675"/>
+        <path d="M0,0 L-3,-28 L3,-28 Z" fill="#5b6675" transform="rotate(120)"/>
+        <path d="M0,0 L-3,-28 L3,-28 Z" fill="#5b6675" transform="rotate(240)"/>
+      </g>
+      <circle r="4" fill="#1f3a5f"/>
+    </g>
+    <text x="20" y="80" font-size="12" fill="#1f3a5f" font-weight="700" text-anchor="start" transform="translate(0,-22)">Wind farm</text>
+    <rect x="20" y="138" width="10" height="44" rx="2" fill="#e3e6ea"/>
+    <rect id="ws-windbar" x="20" y="182" width="10" height="0" rx="2" fill="#3a9a5b"/>
+
+    <!-- grid -->
+    <g transform="translate(70,256)" stroke="#5b6675" stroke-width="2" fill="none">
+      <path d="M-14,26 L0,-22 L14,26 M-10,0 L10,0 M-16,-12 L16,-12"/>
+    </g>
+    <text x="70" y="304" font-size="12" fill="#1f3a5f" font-weight="700" text-anchor="middle">Grid / market</text>
+    <text id="ws-price" x="70" y="320" font-size="11" fill="#5b6675" text-anchor="middle">price: low</text>
+
+    <!-- electrolyzer -->
+    <rect id="ws-elec" class="ws-node" x="222" y="140" width="116" height="68" rx="10" fill="#2f6db5"/>
+    <text id="ws-etitle" x="280" y="168" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle">Electrolyzer</text>
+    <text id="ws-state" x="280" y="188" font-size="12" fill="#ffffff" text-anchor="middle">ON</text>
+    <text id="ws-restart" x="280" y="130" font-size="12" fill="#b54a2f" font-weight="700" text-anchor="middle" opacity="0">↻ restart: start-up cost</text>
+
+    <!-- storage -->
+    <rect x="392" y="128" width="56" height="92" rx="8" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+    <rect id="ws-tank" x="396" y="216" width="48" height="0" rx="5" fill="#8fb1de"/>
+    <text x="420" y="240" font-size="12" fill="#1f3a5f" font-weight="700" text-anchor="middle">H₂ storage</text>
+
+    <!-- demand -->
+    <text x="530" y="170" font-size="12" fill="#1f3a5f" font-weight="700" text-anchor="middle">H₂</text>
+    <text x="530" y="185" font-size="12" fill="#1f3a5f" font-weight="700" text-anchor="middle">demand</text>
+
+    <!-- day strip -->
+    <text x="20" y="346" font-size="11" fill="#5b6675">electrolyzer state through the day</text>
+    <g id="ws-strip"></g>
+    <g font-size="10.5" fill="#5b6675">
+      <rect x="330" y="337" width="10" height="10" fill="#2f6db5"/><text x="344" y="346">on</text>
+      <rect x="370" y="337" width="10" height="10" fill="#e0a030"/><text x="384" y="346">standby</text>
+      <rect x="436" y="337" width="10" height="10" fill="#d5d9df"/><text x="450" y="346">off</text>
+    </g>
+
+    <!-- caption -->
+    <text id="ws-cap" class="ws-cap" x="20" y="392" font-size="13" fill="#1f3a5f" font-weight="700"></text>
+  </svg>
+  </div>
+  <div class="wst-panel" data-step="1">
+  <svg viewBox="0 0 560 400" role="img" aria-label="Energy lost per year falls from 2,663 MWh at 55 degrees to 2,287 MWh at 85 degrees, and annual profit rises from 407.7 to 421.7 kEUR. A transient temperature check finds the fixed 85 degree assumption overstates profit by only about 0.7%.">
+    <text x="20" y="34" font-size="17" fill="#1f3a5f" font-weight="700">Warmer stacks waste less energy</text>
+    <g class="wst-anim">
+      <text x="110" y="92" font-size="12" fill="#5b6675">energy lost per year</text>
+      <text x="530" y="92" font-size="12" fill="#5b6675" text-anchor="end">annual profit</text>
+      <text x="100" y="120" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">55 °C</text>
+      <rect class="wst-bar" x="110" y="104" width="240.0" height="22" rx="3" fill="#c6d6ee"/>
+      <text class="wst-late" x="356.0" y="120" font-size="11.5" fill="#5b6675">2,663 MWh</text>
+      <text class="wst-late" x="530" y="120" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">407.7 kEUR</text>
+      <text x="100" y="158" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">70 °C</text>
+      <rect class="wst-bar b2" x="110" y="142" width="221.7" height="22" rx="3" fill="#a3bde3"/>
+      <text class="wst-late" x="337.7" y="158" font-size="11.5" fill="#5b6675">2,460 MWh</text>
+      <text class="wst-late" x="530" y="158" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">414.8 kEUR</text>
+      <text x="100" y="196" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">75 °C</text>
+      <rect class="wst-bar b3" x="110" y="180" width="216.6" height="22" rx="3" fill="#6f98d1"/>
+      <text class="wst-late" x="332.6" y="196" font-size="11.5" fill="#5b6675">2,403 MWh</text>
+      <text class="wst-late" x="530" y="196" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">417.0 kEUR</text>
+      <text x="100" y="234" font-size="12.5" fill="#1f3a5f" font-weight="700" text-anchor="end">85 °C</text>
+      <rect class="wst-bar b4" x="110" y="218" width="206.2" height="22" rx="3" fill="#2f6db5"/>
+      <text class="wst-late" x="322.2" y="234" font-size="11.5" fill="#5b6675">2,287 MWh</text>
+      <text class="wst-late" x="530" y="234" font-size="13" fill="#1f3a5f" font-weight="700" text-anchor="end">421.7 kEUR</text>
+      <text class="wst-late l2" x="110" y="276" font-size="11.5" fill="#b54a2f">A transient temperature check finds fixed 85 °C overstates profit by only ≈0.7%.</text>
+    </g>
+    <text x="20" y="322" font-size="13" fill="#1f3a5f">A warmer stack loses less energy, so the same hydrogen needs less power.</text>
+    <text x="20" y="341" font-size="13" fill="#1f3a5f">Profit rises from 407.7 kEUR at 55 °C to 421.7 kEUR at 85 °C.</text>
+  </svg>
+  </div>
+  <div class="wst-panel" data-step="2">
+  <svg viewBox="0 0 560 400" role="img" aria-label="Annual profit rises from 404.9 to 421.7 kEUR, plus 4.2%, with standby. With 12 loss segments the standby model solved to optimality in 741 seconds, while the on/off model hit the 3,600 second limit at a 0.66% gap.">
+    <text x="20" y="34" font-size="17" fill="#1f3a5f" font-weight="700">Standby pays off, and solves faster</text>
+    <g class="wst-anim">
+      <text x="110" y="88" font-size="12" fill="#5b6675">Annual profit, on/off → with standby</text>
+      <text x="110" y="124" font-size="26" fill="#1f3a5f" font-weight="700">404.9 → 421.7 kEUR</text>
+      <text class="wst-late" x="410" y="124" font-size="26" fill="#2f6db5" font-weight="700">+4.2%</text>
+      <text x="110" y="172" font-size="12" fill="#5b6675">Time to solve (12 loss segments)</text>
+      <text x="110" y="194" font-size="11.5" fill="#1f3a5f" font-weight="700">On/off only</text>
+      <rect class="wst-bar" x="110" y="200" width="380" height="20" rx="3" fill="#d5d9df"/>
+      <text class="wst-late" x="486" y="214" font-size="11" fill="#5b6675" text-anchor="end">hit 3,600 s limit, 0.66% gap</text>
+      <text x="110" y="244" font-size="11.5" fill="#1f3a5f" font-weight="700">With standby</text>
+      <rect class="wst-bar b2" x="110" y="250" width="78" height="20" rx="3" fill="#2f6db5"/>
+      <text class="wst-late l2" x="196" y="264" font-size="11.5" fill="#2f6db5" font-weight="700">741 s, solved to optimality</text>
+    </g>
+    <text x="20" y="322" font-size="13" fill="#1f3a5f">On Danish wind data and day-ahead prices, standby raised annual profit</text>
+    <text x="20" y="341" font-size="13" fill="#1f3a5f">by 4.2%, and its model solved to optimality within the time limit.</text>
+  </svg>
+  </div>
+  <div class="wst-nav">
+    <div class="wst-dots">
+      <button type="button" class="wst-dot on" aria-label="A day in operation">1</button>
+      <button type="button" class="wst-dot" aria-label="Warmer stacks waste less energy">2</button>
+      <button type="button" class="wst-dot" aria-label="Standby pays off, and solves faster">3</button>
+    </div>
+    <button type="button" class="wst-replay">Replay</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('wst-fig');
+  if (!root) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (id) { return root.querySelector('#' + id); };
+
+  // Illustrative day (not model output): wind as a fraction of capacity, price level, and state
+  var wind  = [0.80,0.75,0.70,0.65,0.50,0.25,0.20,0.45,0.60,0.55,0.32,0.15,0.10,0.10,0.15,0.20,0.35,0.60,0.75,0.85,0.90,0.85,0.80,0.70];
+  var price = ['low','low','low','low','medium','high','high','high','medium','medium','medium','medium','medium','low','low','medium','medium','high','high','high','medium','low','low','low'];
+  var state = wind.map(function (w, h) { return (h === 5 || h === 6) ? 2 : (w >= 0.3 ? 1 : 0); });
+
+  var colors = { 1: '#2f6db5', 2: '#e0a030', 0: '#c9ced6' };
+  var names  = { 1: 'ON', 2: 'STANDBY', 0: 'OFF' };
+
+  // day strip
+  var cells = [];
+  for (var h = 0; h < 24; h++) {
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', 20 + h * 12.6); r.setAttribute('y', 352);
+    r.setAttribute('width', 11.4); r.setAttribute('height', 14); r.setAttribute('rx', 2);
+    r.setAttribute('fill', '#eef0f3');
+    $('ws-strip').appendChild(r); cells.push(r);
+  }
+
+  function setFlow(id, amount) {
+    var e = $(id);
+    e.style.opacity = amount > 0 ? 1 : 0.08;
+    e.style.strokeWidth = amount > 0 ? (2 + 4 * amount).toFixed(1) : 2;
+  }
+
+  var tank = 0.55, hour = 0, timer = null, paused = false, angle = 0, spin = null, doneCb = null;
+
+  function caption(h) {
+    var s = state[h], prev = h > 0 ? state[h - 1] : 1;
+    if (s === 1 && prev === 0) return 'Wind returns: restart, paying the start-up cost.';
+    if (s === 2) return 'Short dip: stay warm in standby. No restart needed.';
+    if (s === 0) return 'Long lull: turn off. Storage keeps meeting demand.';
+    if (wind[h] > 0.6) return 'Strong wind: make hydrogen, sell the surplus power.';
+    return 'Steady wind: wind power goes into making hydrogen.';
+  }
+
+  function show(h) {
+    var s = state[h], w = wind[h];
+    $('ws-clock').textContent = (h < 10 ? '0' : '') + h + ':00';
+    $('ws-windbar').setAttribute('height', (44 * w).toFixed(1));
+    $('ws-windbar').setAttribute('y', (182 - 44 * w).toFixed(1));
+    $('ws-price').textContent = 'price: ' + price[h];
+    $('ws-elec').setAttribute('fill', colors[s]);
+    $('ws-state').textContent = names[s];
+    $('ws-state').setAttribute('fill', s === 0 ? '#1f3a5f' : '#ffffff');
+    $('ws-etitle').setAttribute('fill', s === 0 ? '#1f3a5f' : '#ffffff');
+    var restart = s === 1 && h > 0 && state[h - 1] === 0;
+    $('ws-restart').setAttribute('opacity', restart ? 1 : 0);
+
+    // flows
+    var toElec = s === 1 ? Math.min(w, 0.6) / 0.6 : 0;
+    var sell = s === 1 ? Math.max(w - 0.6, 0) / 0.4 : (w > 0 ? w : 0);
+    var buy = s === 2 ? 0.15 : 0;  // small standby draw
+    setFlow('ws-e-we', toElec);
+    setFlow('ws-e-sell', sell);
+    setFlow('ws-e-buy', buy);
+    setFlow('ws-e-es', s === 1 ? toElec : 0);
+    setFlow('ws-e-sd', 0.4);
+
+    // storage level: fills when producing, drains to meet demand otherwise
+    tank += (s === 1 ? 0.05 * toElec : 0) - 0.03;
+    tank = Math.max(0.12, Math.min(0.95, tank));
+    $('ws-tank').setAttribute('height', (84 * tank).toFixed(1));
+    $('ws-tank').setAttribute('y', (216 - 84 * tank).toFixed(1));
+
+    cells[h].setAttribute('fill', colors[s]);
+    var cap = $('ws-cap'), text = caption(h);
+    if (cap.textContent !== text) { cap.style.opacity = 0; setTimeout(function () { cap.textContent = text; cap.style.opacity = 1; }, 150); }
+  }
+
+  function rotor() {
+    angle = (angle + 2 + 16 * wind[Math.min(hour, 23)]) % 360;
+    $('ws-rotor').setAttribute('transform', 'rotate(' + angle.toFixed(1) + ')');
+    spin = requestAnimationFrame(rotor);
+  }
+
+  function tick() {
+    if (paused) return;
+    show(hour);
+    hour += 1;
+    if (hour < 24) timer = setTimeout(tick, 750);
+    else if (doneCb) timer = setTimeout(doneCb, 1800);
+  }
+
+  function start() {
+    if (timer) clearTimeout(timer);
+    hour = 0; tank = 0.55; paused = false;
+    cells.forEach(function (c) { c.setAttribute('fill', '#eef0f3'); });
+    tick();
+  }
+
+
+  root._wsStart = function (onDone) { doneCb = onDone; start(); };
+  root._wsStop = function () { if (timer) clearTimeout(timer); timer = null; };
+  root._wsFinal = function () { for (var i = 0; i < 24; i++) show(i); hour = 24; };
+  spin = requestAnimationFrame(rotor);
+  show(0);
+})();
+</script>
+<script>
+(function () {
+  var root = document.getElementById('wst-fig');
+  if (!root) return;
+  var panels = root.querySelectorAll('.wst-panel'), dots = root.querySelectorAll('.wst-dot');
+  var t = null, auto = true;
+  function go(i) {
+    if (t) clearTimeout(t);
+    panels.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    if (i !== 0) root._wsStop();
+    if (i === 0 && auto) root._wsStart(function () { go(1); });
+    if (i === 1 && auto) t = setTimeout(function () { go(2); }, 6500);
+  }
+  dots.forEach(function (d, k) {
+    d.addEventListener('click', function () {
+      auto = false; go(k);
+      if (k === 0) root._wsFinal();
+    });
+  });
+  root.querySelector('.wst-replay').addEventListener('click', function () { auto = true; go(0); });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { auto = false; root._wsFinal(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { go(0); io.disconnect(); }
+  }, { threshold: 0.4 });
+  io.observe(root);
+})();
+</script>
+<!-- ===== TO HERE ===== -->
+
+</div>
+</body>
+</html>
