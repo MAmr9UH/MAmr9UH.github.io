@@ -100,7 +100,7 @@
 
     <!-- caption -->
     <g class="sle-cap" id="sle-cap">
-      <text id="sle-cap1" x="20" y="372" font-size="15" fill="#1f3a5f" font-weight="700"></text>
+      <text id="sle-cap1" x="20" y="30" font-size="17" fill="#1f3a5f" font-weight="700"></text>
       <text id="sle-cap2" x="20" y="394" font-size="12.5" fill="#5b6675"></text>
     </g>
   </svg>
@@ -119,9 +119,9 @@
 
   var captions = {
     start:  ['A correct model', 'The best answer, m, sits at the edge of what the rules allow.'],
-    loud:   ['Loud error: the answer changes', 'The AI model allows extra plans that beat m, so checking the answer catches it.'],
-    silent: ['Silent error: the answer stays the same', 'The extra plans are all worse than m, so checking the answer misses it.'],
-    witness:['SilentOR finds the witness', 'A solver searches for a plan the AI model allows but the rules forbid.']
+    loud:   ['Loud error', 'The AI model allows extra plans that beat m, so checking the answer catches it.'],
+    silent: ['Silent error', 'The extra plans are all worse than m, so checking the answer misses it.'],
+    witness:['Silent error', 'SilentOR finds a witness: a plan the AI model allows but the rules forbid.']
   };
 
   function on(el, yes) { el.classList.toggle('on', !!yes); }
