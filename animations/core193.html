@@ -71,8 +71,8 @@
   </svg>
   <div class="qc-nav">
     <div class="qc-dots">
-      <button type="button" class="qc-dot on" aria-label="The problem">1</button>
-      <button type="button" class="qc-dot" aria-label="Simulated annealing">2</button>
+      <button type="button" class="qc-dot on" aria-label="Simulated annealing">1</button>
+      <button type="button" class="qc-dot" aria-label="The problem">2</button>
       <button type="button" class="qc-dot" aria-label="Why the penalty QUBO gets stuck">3</button>
       <button type="button" class="qc-dot" aria-label="A typical reload">4</button>
     </div>
@@ -198,11 +198,12 @@
       showNotes(1500);
     }
   ];
+  scenes = [scenes[1], scenes[0], scenes[2], scenes[3]];
   function markPulse() {
     edges.forEach(function (e) { if (e.el.getAttribute('stroke') === RED) e.el.classList.add('qc-pulse'); });
   }
 
-  var dots = root.querySelectorAll('.qc-dot'), auto = true, holds = [5600, 15600, 6800];
+  var dots = root.querySelectorAll('.qc-dot'), auto = true, holds = [15600, 5600, 6800];
   function go(i, final) {
     clearAll();
     Object.keys(cells).forEach(function (k) { cells[k].c.style.transform = 'scale(1)'; });
