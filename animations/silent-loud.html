@@ -119,9 +119,9 @@
 
   var captions = {
     start:  ['A correct model', 'The best answer, m, sits at the edge of what the rules allow.'],
-    loud:   ['Loud error', 'The AI model allows extra plans that beat m, so checking the answer catches it.'],
-    silent: ['Silent error', 'The extra plans are all worse than m, so checking the answer misses it.'],
-    witness:['Silent error', 'SilentOR finds a witness: a plan the AI model allows but the rules forbid.']
+    loud:   ['Loud error: the answer changes', 'The AI model allows extra plans that beat m, so checking the answer catches it.'],
+    silent: ['Silent error: the answer stays the same', 'The extra plans are all worse than m, so checking the answer misses it.'],
+    witness:['Silent error: the answer stays the same', 'SilentOR finds a witness: a plan the AI model allows but the rules forbid.']
   };
 
   function on(el, yes) { el.classList.toggle('on', !!yes); }
