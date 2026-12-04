@@ -132,6 +132,13 @@ body.dark .page{animation:inkIn 1.1s ease-out .15s both}
   animation:typeQuestion 3.2s steps(58,end) forwards;
 }
 .explanation-body p{font-size:18px;max-width:660px}
+.research-explanation.explain{max-width:100%}
+.explain .explanation-body>p{max-width:760px}
+.pull-quote{max-width:760px;margin:24px 0;padding:16px 20px;border-left:4px solid #c62828;background:#fff5f3}
+.pull-quote p{margin:0 0 8px;font-size:20px;line-height:1.5;color:var(--navy)}
+.pull-quote cite{font-style:normal;font-size:14px;line-height:1.5;color:var(--muted)}
+.pull-quote a{font-weight:600}
+.explain-wide{display:block;width:100%;height:auto;margin:30px 0 4px}
 .research-explanation[open] .explanation-body{animation:explanationIn .3s ease-out}
 @keyframes typeQuestion{to{clip-path:inset(0 0 0 0)}}
 @keyframes explanationIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
