@@ -161,3 +161,22 @@ body.dark .page{animation:inkIn 1.1s ease-out .15s both}
   .entry.featured-project{grid-template-columns:1fr;gap:20px}
   .entry.featured-project .animation-fig{width:min(100%,760px);justify-self:center;transform:none}
 }
+
+.entry.cloudathon-project{
+  grid-template-columns:minmax(0,.8fr) minmax(430px,1.2fr);
+  gap:48px;
+  align-items:center;
+}
+.entry.cloudathon-project .fig{
+  width:118%;
+  justify-self:end;
+  transform:translateX(36px);
+  aspect-ratio:2048/1145;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+@media(max-width:1050px){
+  .entry.cloudathon-project{grid-template-columns:1fr;gap:20px}
+  .entry.cloudathon-project .fig{width:min(100%,900px);justify-self:center;transform:none}
+}
