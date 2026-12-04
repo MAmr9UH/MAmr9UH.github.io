@@ -364,7 +364,10 @@
     if (i !== 0) root._wsStop();
     if (i === 0 && auto) root._wsStart(function () { go(1); });
     if (i === 1) { tempScene(false); if (auto) t = setTimeout(function () { go(2); }, 8200); }
-    if (i === 2) raceScene(false);
+    if (i === 2) {
+      raceScene(false);
+      if (auto) t = setTimeout(function () { go(0); }, 11700);
+    }
   }
   dots.forEach(function (d, k) {
     d.addEventListener('click', function () {
