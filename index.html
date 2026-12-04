@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fffaf6">
 <title>Amr Mohamed | Optimization & Machine Learning</title>
 <meta name="description" content="Amr Mohamed: Computer Science, University of Houston. Optimization, AI for optimization, and energy systems.">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <div class="page">
@@ -35,11 +35,21 @@
   <section class="intro">
     <h2 style="font-size:20px;margin:0 0 12px">My Research Interests</h2>
     <p class="lead" style="font-size:18px">My research aims to make AI safe and reliable enough for engineers to trust in critical infrastructure like the power grid.</p>
-    <details class="research-explanation">
+    <details class="research-explanation explain">
       <summary><span class="typewriter-question">Okay, too many fancy terms. What does that actually mean?</span></summary>
       <div class="explanation-body">
         <p>Many real-world decisions, from scheduling power plants to routing deliveries, are made with optimization models: math that states a goal and the rules a plan must follow. Solvers are already very good at finding the best plan once the model is written. But writing the model takes experts, so people increasingly ask language models to write it from a plain-English description.</p>
-        <p>The catch is that a language model can drop a rule and still reach the right answer. Instead of trusting the final number, we need better ways to verify that every rule is actually followed, and to use what verification finds to make language models more reliable. I also work on making these models faster to solve, so correct plans arrive in time to be used.</p>
+
+        <p>The catch is that a language model can drop a rule and still reach the right answer. Instead of trusting the final number, we need better ways to verify that every rule is actually followed, and to use what verification finds to make language models more reliable.</p>
+
+        <blockquote class="pull-quote">
+          <p>“…a feasible, optimal, and completely wrong plan, far more dangerous than an infeasible one.”</p>
+          <cite>— Swosti Panda, Google, in <a href="https://pubsonline.informs.org/do/10.1287/LYTX.2026.03.18/full/" target="_blank" rel="noopener">INFORMS <em>Analytics</em> (2026)</a></cite>
+        </blockquote>
+
+        <p>I also work on making these models faster to solve, so correct plans arrive in time to be used. My work so far is in energy, and I'm eager to explore new domains.</p>
+
+        <img src="images/explain.svg" class="explain-wide" loading="lazy" alt="A real-world decision is described in words; a language model writes an optimization model; a verifier checks each rule one at a time and sends feedback when one is missing; a solver then gives a trusted plan.">
       </div>
     </details>
   </section>
