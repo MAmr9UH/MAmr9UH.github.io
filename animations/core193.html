@@ -204,6 +204,7 @@
     dots.forEach(function (dd, k) { dd.classList.toggle('on', k === i); });
     scenes[i](!!final);
     if (auto && i < scenes.length - 1) later(function () { go(i + 1); }, holds[i]);
+    else if (auto) later(function () { go(0); }, 6500);
   }
   dots.forEach(function (dd, k) { dd.addEventListener('click', function () { auto = false; go(k); }); });
   root.querySelector('.q3-replay').addEventListener('click', function () { auto = true; go(0); });
