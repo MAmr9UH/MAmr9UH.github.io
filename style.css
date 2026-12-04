@@ -51,6 +51,7 @@ h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
 .fig img,.fig video{width:100%;height:100%;object-fit:contain;background:#fff}
 
 ul.plain{padding-left:18px;margin:0;font-size:14.5px}ul.plain li{margin:5px 0}
+ul.honors-list{font-size:18px;line-height:1.65}ul.honors-list li{margin:8px 0}
 
 /* quotes */
 .quote{margin:0 0 40px;max-width:640px}
