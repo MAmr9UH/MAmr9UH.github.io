@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fffaf6">
 <title>Amr Mohamed | Optimization & Machine Learning</title>
 <meta name="description" content="Amr Mohamed: Computer Science, University of Houston. Optimization, AI for optimization, and energy systems.">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <div class="page">
@@ -50,7 +50,7 @@
       <h3>Right Answer, Wrong Model: Verifying LLM-Generated Optimization Models</h3>
       <p class="by">Amr, Mohamed · Under review, ICLR 2027</p>
       <p>Optimization models sometimes reach the right optimal value while breaking a stated rule, so an optimal value alone doesn’t prove the model is correct. I built SilentOR, a tool that checks each rule separately and uses a solver to find a counterexample: a plan the model allows but the rule forbids. Compared with an LLM-only baseline using the same model, it raised precision from 66.4% to 96.2%.</p>
-      <div class="more"><a href="#">Paper (PDF)</a></div>
+      <div class="more"><a class="red-link" href="#">Paper (PDF)</a></div>
     </div>
     <div class="fig animation-fig"><iframe src="animations/silent-loud.html?v=6" title="SilentOR: loud versus silent optimization errors" loading="lazy"></iframe></div>
   </article>
@@ -60,7 +60,7 @@
       <p class="by"><em>Efficiency-Aware Optimization of Wind-Powered Electrolyzer Operation with Multiple Operating States</em></p>
       <p class="by">Mohamed, A., Huang, J., and Fan, L. · <em>NAPS 2026</em></p>
       <p><strong>TL;DR:</strong> I built a full-year, hourly MILP that schedules a wind-powered electrolyzer with hydrogen storage and grid trading, using Danish wind data and day-ahead electricity prices. Instead of assuming constant efficiency, it models the electrolyzer's power-dependent losses with piecewise-linear curves, and it adds a standby state between on and off. Allowing standby raised annual profit by 4.2%, from 404.9 to 421.7 kEUR, because the electrolyzer can ride through short dips without paying for a restart. The standby model also solved to optimality in 741 seconds, while the on/off model hit the one-hour limit.</p>
-      <div class="more"><a href="papers/wind-powered-hydrogen-production.pdf" target="_blank" rel="noopener">Paper (PDF)</a></div>
+      <div class="more"><a class="red-link" href="papers/wind-powered-hydrogen-production.pdf" target="_blank" rel="noopener">Paper (PDF)</a></div>
     </div>
     <div class="fig animation-fig"><iframe src="animations/wind-hydrogen.html?v=4" title="Wind-to-hydrogen electrolyzer scheduling story" loading="lazy"></iframe></div>
   </article>
@@ -78,7 +78,7 @@
     <div>
       <h3>Flexible Data Centers and Interior-Point Solvers</h3>
       <p class="by"><em>When Flexible Data Center Loads Strain Interior-Point Solvers: Learning to Warm-Start Optimal Power Flow</em></p>
-      <p class="by">Mohamed, A., M. P. Murphy, and Tsekos, N. · <em>Manuscript in preparation</em></p>
+      <p class="by red-text">Mohamed, A., M. P. Murphy, and Tsekos, N. · <em>Manuscript in preparation</em></p>
     </div>
   </article>
 
