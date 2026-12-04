@@ -34,7 +34,7 @@
   </nav>
   <section class="intro">
     <h2 style="font-size:20px;margin:0 0 12px">My Research Interests</h2>
-    <p class="lead" style="font-size:18px">My research aims to make AI safe and reliable enough for engineers to trust in critical infrastructure like the power grid.</p>
+    <p class="lead" style="font-size:18px">My research aims to make AI and optimization reliable enough to trust in high-stakes systems, such as the power grid. My work so far is in energy, but the question behind it — <em>when can we trust what an AI or a solver tells us?</em> — applies far beyond it, and I'm excited to explore it in new directions.</p>
     <details class="research-explanation explain">
       <summary><span class="typewriter-question">Okay, too many fancy terms. What does that actually mean?</span></summary>
       <div class="explanation-body">
@@ -47,7 +47,7 @@
           <cite>— Swosti Panda, Google, in <a href="https://pubsonline.informs.org/do/10.1287/LYTX.2026.03.18/full/" target="_blank" rel="noopener">INFORMS <em>Analytics</em> (2026)</a></cite>
         </blockquote>
 
-        <p>I also work on making these models faster to solve, so correct plans arrive in time to be used. My work so far is in energy, and I'm eager to explore new domains.</p>
+        <p>I also work on making these models faster to solve, so correct plans arrive in time to be used.</p>
 
         <img src="images/explain.svg" class="explain-wide" loading="lazy" alt="A real-world decision is described in words; a language model writes an optimization model; a verifier checks each rule one at a time and sends feedback when one is missing; a solver then gives a trusted plan.">
       </div>
@@ -58,8 +58,8 @@
   <article class="entry featured-project">
     <div>
       <h3>Right Answer, Wrong Model: Verifying LLM-Generated Optimization Models</h3>
-      <p class="by">Amr, Mohamed · Under review, ICLR 2027</p>
-      <p>Optimization models sometimes reach the right optimal value while breaking a stated rule, so an optimal value alone doesn’t prove the model is correct. I built SilentOR, a tool that checks each rule separately and uses a solver to find a counterexample: a plan the model allows but the rule forbids. Compared with an LLM-only baseline using the same model, it raised precision from 66.4% to 96.2%.</p>
+      <p class="by">Mohamed, A. · Under review, ICLR 2027</p>
+      <p><strong>TL;DR:</strong> Optimization models sometimes reach the right optimal value while breaking a stated rule, so an optimal value alone doesn’t prove the model is correct. I built SilentOR, a tool that checks each rule separately and uses a solver to find a counterexample: a plan the model allows but the rule forbids. Compared with an LLM-only baseline using the same model, it raised precision from 66.4% to 96.2%.</p>
       <div class="more"><a class="red-link" href="#">Paper (PDF)</a></div>
     </div>
     <div class="fig animation-fig"><iframe src="animations/silent-loud.html?v=6" title="SilentOR: loud versus silent optimization errors" loading="lazy"></iframe></div>
@@ -79,7 +79,7 @@
       <h3>QUBO Optimization for Nuclear Reactor Fuel Loading</h3>
       <p class="by">NSF Research Experience for Teachers, with Prof. Lei Fan · Summer 2025</p>
       <p><strong>TL;DR:</strong> A reactor core is reloaded with fresh and once-burned fuel, and placing the same type side by side can create local power peaks. I modeled a full 193-assembly core (356 neighbouring pairs) and tested two simulated annealing approaches against an exact solver. A penalty-based QUBO formulation stalled short of the optimum, because it formed checkerboard patches that didn't line up. Simulated annealing with swap moves, which keep every layout valid, found the proven-optimal layout in all three test cases, including a typical reload with one-third fresh fuel.</p>
-      <p class="by"><strong>Also taught as:</strong> a high school lesson on matrices and quantum mechanics, Aldine ISD (2026) · <a class="watch-link" href="teaching.html">Watch (1 min) ▶</a></p>
+      <p class="by"><strong>Also taught as:</strong> a high school lesson on matrices and quantum computing, Aldine ISD (2026) · <a class="watch-link" href="teaching.html">Watch (1 min) ▶</a></p>
     </div>
     <div class="fig animation-fig"><iframe src="animations/core193.html?v=6" title="193-assembly reactor core fuel-loading optimization" loading="lazy"></iframe></div>
   </article>
@@ -88,7 +88,7 @@
     <div>
       <h3>Flexible Data Centers and Interior-Point Solvers</h3>
       <p class="by"><em>When Flexible Data Center Loads Strain Interior-Point Solvers: Learning to Warm-Start Optimal Power Flow</em></p>
-      <p class="by red-text">Mohamed, A., M. P. Murphy, and Tsekos, N. · <em>Manuscript in preparation</em></p>
+      <p class="by">Mohamed, A., M. P. Murphy, and Tsekos, N. · <em>Manuscript in preparation</em></p>
     </div>
   </article>
 
@@ -96,7 +96,7 @@
   <article class="entry cloudathon-project">
     <div>
       <h3>Cloudathon@UH 2025: AWS Architecture for a Cloud Migration</h3>
-      <p class="by red-text">3rd of 60 teams · Team lead</p>
+      <p class="by achievement">3rd of 60 teams · Team lead</p>
       <p>Designed a multi-AZ AWS architecture (load balancing, auto-scaling, RDS with a read replica) and deployed it with AWS CDK.</p>
       <div class="more"><a href="https://github.com/MAmr9UH/Cloudathon-AWS-Competition-2025" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
