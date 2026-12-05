@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fffaf6">
+<meta name="theme-color" content="#ffffff">
 <title>Amr Mohamed | Optimization & Machine Learning</title>
 <meta name="description" content="Amr Mohamed: Computer Science, University of Houston. Optimization, AI for optimization, and energy systems.">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <div class="page">
@@ -62,7 +62,7 @@
       <p><strong>TL;DR:</strong> Optimization models sometimes reach the right optimal value while breaking a stated rule, so an optimal value alone doesn’t prove the model is correct. I built SilentOR, a tool that checks each rule separately and uses a solver to find a counterexample: a plan the model allows but the rule forbids. Compared with an LLM-only baseline using the same model, it raised precision from 66.4% to 96.2%.</p>
       <div class="more"><a class="red-link" href="papers/silentor.pdf?v=2" target="_blank" rel="noopener">Paper (PDF)</a></div>
     </div>
-    <div class="fig animation-fig"><iframe src="animations/silent-loud.html?v=6" title="SilentOR: loud versus silent optimization errors" loading="lazy"></iframe></div>
+    <div class="fig animation-fig"><iframe src="animations/silent-loud.html?v=7" title="SilentOR: loud versus silent optimization errors" loading="lazy"></iframe></div>
   </article>
   <article class="entry featured-project">
     <div>
@@ -72,7 +72,7 @@
       <p><strong>TL;DR:</strong> I built a full-year, hourly MILP that schedules a wind-powered electrolyzer with hydrogen storage and grid trading, using Danish wind data and day-ahead electricity prices. Instead of assuming constant efficiency, it models the electrolyzer's power-dependent losses with piecewise-linear curves, and it adds a standby state between on and off. Allowing standby raised annual profit by 4.2%, from 404.9 to 421.7 kEUR, because the electrolyzer can ride through short dips without paying for a restart. The standby model also solved to optimality in 741 seconds, while the on/off model hit the one-hour limit.</p>
       <div class="more"><a class="red-link" href="papers/wind-powered-hydrogen-production.pdf" target="_blank" rel="noopener">Paper (PDF)</a></div>
     </div>
-    <div class="fig animation-fig"><iframe src="animations/wind-hydrogen.html?v=4" title="Wind-to-hydrogen electrolyzer scheduling story" loading="lazy"></iframe></div>
+    <div class="fig animation-fig"><iframe src="animations/wind-hydrogen.html?v=5" title="Wind-to-hydrogen electrolyzer scheduling story" loading="lazy"></iframe></div>
   </article>
   <article class="entry featured-project reactor-project">
     <div>
@@ -81,7 +81,7 @@
       <p><strong>TL;DR:</strong> A reactor core is reloaded with fresh and once-burned fuel, and placing the same type side by side can create local power peaks. I modeled a full 193-assembly core (356 neighbouring pairs) and tested two simulated annealing approaches against an exact solver. A penalty-based QUBO formulation stalled short of the optimum, because it formed checkerboard patches that didn't line up. Simulated annealing with swap moves, which keep every layout valid, found the proven-optimal layout in all three test cases, including a typical reload with one-third fresh fuel.</p>
       <p class="by"><strong>Also taught as:</strong> a high school lesson on matrices and quantum computing, Aldine ISD (2026) · <a class="watch-link" href="teaching.html">Watch (1 min) ▶</a></p>
     </div>
-    <div class="fig animation-fig"><iframe src="animations/core193.html?v=6" title="193-assembly reactor core fuel-loading optimization" loading="lazy"></iframe></div>
+    <div class="fig animation-fig"><iframe src="animations/core193.html?v=7" title="193-assembly reactor core fuel-loading optimization" loading="lazy"></iframe></div>
   </article>
 
   <article class="entry">

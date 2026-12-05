@@ -1,5 +1,5 @@
 /* Amr Mohamed — sidebar layout, navy on white */
-:root{--page-bg:#fffaf6;--navy:#1a365d;--link:#345678;--ink:#2c3644;--muted:#5c6778;--line:#e5e8ec}
+:root{--page-bg:#ffffff;--navy:#1a365d;--link:#345678;--ink:#2c3644;--muted:#5c6778;--line:#e5e8ec}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page-bg);color:var(--ink);font:400 16px/1.6 -apple-system,".SFNSText-Regular","San Francisco","Roboto","Segoe UI","Helvetica Neue","Lucida Grande",Arial,sans-serif}
