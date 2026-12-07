@@ -39,7 +39,7 @@
 
 <!-- ===== COPY FROM HERE: figure ===== -->
 <div class="q3-fig" id="q3-fig">
-  <svg viewBox="0 0 560 410" role="img" aria-label="Animation of loading a 193-assembly reactor core with fresh, once-burned and twice-burned fuel. QUBO simulated annealing with penalty weight 1.5 reaches a layout with zero same-type neighbours, which an exact solver confirms is optimal. With penalty weight 5 the same annealing stalls at 29 pairs. A second fuel mix of 49, 72 and 72 assemblies also reaches zero.">
+  <svg viewBox="0 0 560 410" role="img" aria-label="Animation of loading a 193-assembly reactor core with fresh, once-burned and twice-burned fuel. QUBO simulated annealing with penalty weight 1.5 reaches a layout with zero same-type neighbours, which is optimal because the count cannot go below zero. With penalty weight 5 the same annealing stalls at 29 pairs. A second fuel mix of 49, 72 and 72 assemblies also reaches zero.">
     <text id="q3-title" x="20" y="34" font-size="17" fill="#1f3a5f" font-weight="700"></text>
     <g id="q3-edges"></g>
     <g id="q3-cells"></g>
@@ -167,7 +167,7 @@
       $('q3-chart').setAttribute('opacity', 1);
       head('QUBO annealing finds a perfect layout', MIX,
         'The QUBO lets cells pass through invalid states (no fuel or two fuels) on the', 'way. A moderate penalty (λ = 1.5) steers every cell back to one valid fuel.');
-      notes('0 same-type pairs, every cell valid', '✓ proven optimal by an exact solver', 'penalty weight λ = 1.5', true);
+      notes('0 same-type pairs, every cell valid', '✓ optimal: the count cannot go below 0', 'penalty weight λ = 1.5', true);
       var last = D.trace.length - 1;
       if (final) { layout(D.trace[last].t); chart(last); showNotes(0); return; }
       layout(D.trace[0].t); chart(0);
@@ -187,8 +187,8 @@
     function (final) {
       $('q3-chart').setAttribute('opacity', 0);
       head('A different fuel mix, the same result', 'fresh / once / twice-burned: 49 / 72 / 72',
-        'With about one-quarter fresh fuel, QUBO annealing with λ = 1.5 again finds', 'a layout with no same-type neighbours, and the exact solver confirms it.');
-      notes('QUBO annealing: 0', '✓ exact solver minimum: 0', 'no two neighbours share a fuel type');
+        'With about one-quarter fresh fuel, QUBO annealing with λ = 1.5 again finds', 'a layout with no same-type neighbours.');
+      notes('QUBO annealing: 0', '✓ 0 is the lowest possible count', 'no two neighbours share a fuel type');
       if (final) { layout(D.good49); showNotes(0); return; }
       layout(D.rand);
       later(function () { layout(D.good49); }, 700);
