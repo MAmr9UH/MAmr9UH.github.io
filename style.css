@@ -153,24 +153,31 @@ ul.plain li{margin:6px 0}
 footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 footer strong{color:var(--ink);font-weight:600}
 
-/* ===== Visuals page: "screening room" theme (charcoal + red) ===== */
-body.theater{--page-bg:#141416;--navy:#ffffff;--ink:#d9d9de;--muted:#9a9aa5;--line:#2a2a31;--accent:#ff6b5e;--accent-dark:#ff9a90;--accent-soft:#2a1b1b;--nav:#e4e4e8;background:var(--page-bg);color:var(--ink)}
-body.theater .tabs a:hover{border-color:#3a3a42}
-body.theater .video{background:#000;border:1px solid #2e2e35;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:box-shadow .3s,border-color .3s}
-body.theater .vid:hover .video{border-color:rgba(255,107,94,.55);box-shadow:0 0 0 1px rgba(255,107,94,.25),0 22px 48px rgba(0,0,0,.6)}
-body.theater .soon{color:#5d5d66}
-body.theater footer strong{color:#fff}
-body.theater .fig{background:#0d0d0f;border-color:#2a2a31}
+/* ===== Visuals page: chalkboard theme (green slate + chalk yellow) ===== */
+body.chalkboard{--page-bg:#22392f;--navy:#f4f6f1;--ink:#dfe7df;--muted:#a7bbad;--line:rgba(255,255,255,.16);--accent:#f4d35e;--accent-dark:#f9e49a;--accent-soft:rgba(244,211,94,.14);--nav:#eef2ec;background-color:var(--page-bg);color:var(--ink)}
+/* slate shading + faint chalk dust, behind everything */
+body.chalkboard::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 30% 20%,#2a4538 0%,#22392f 55%,#1c3027 100%)}
+body.chalkboard .tabs a:hover{border-color:rgba(255,255,255,.3)}
+body.chalkboard .video{background:#0b0f0d;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 8px #4a3322,0 0 0 9px rgba(0,0,0,.35),0 20px 40px rgba(0,0,0,.4);transition:box-shadow .3s}
+body.chalkboard .vid:hover .video{box-shadow:0 0 0 8px #4a3322,0 0 0 11px rgba(244,211,94,.45),0 22px 48px rgba(0,0,0,.45)}
+body.chalkboard .soon{color:#7f978a}
+body.chalkboard footer strong{color:#fff}
+body.chalkboard .fig{background:#1a2c24;border-color:rgba(255,255,255,.16)}
 
 /* smooth theme change between pages */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.9s;animation-timing-function:ease-in-out}
-@keyframes toTheater{from{background-color:#ffffff}to{background-color:#141416}}
+@keyframes toChalk{from{background-color:#ffffff}to{background-color:#22392f}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes inkIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-body.theater{animation:toTheater 1.1s ease-in-out both}
-body.theater .page{animation:inkIn 1.1s ease-out .15s both}
+body.chalkboard{animation:toChalk 1.1s ease-in-out both}
+body.chalkboard::before{animation:fadeIn 1.1s ease-in-out both}
+body.chalkboard .page{animation:inkIn 1.1s ease-out .15s both}
 @media (prefers-reduced-motion:reduce){
-  body.theater,body.theater .page{animation:none}
+  body.chalkboard,body.chalkboard::before,body.chalkboard .page{animation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
   .typewriter-question{clip-path:none;animation:none}
   .research-explanation[open] .explanation-body{animation:none}
