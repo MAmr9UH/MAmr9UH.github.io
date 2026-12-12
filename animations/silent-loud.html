@@ -52,7 +52,7 @@
 
     <!-- objective level at m -->
     <line x1="40" y1="140" x2="530" y2="140" stroke="#b9c0ca" stroke-width="1.2" stroke-dasharray="6 5"/>
-    <text x="530" y="132" font-size="11" fill="#8a94a3" text-anchor="end">best answer of the correct model</text>
+    <text x="530" y="132" font-size="12" fill="#8a94a3" text-anchor="end">best answer of the correct model</text>
 
     <!-- better-objective arrow -->
     <line x1="200" y1="140" x2="200" y2="78" stroke="#1f3a5f" stroke-width="2"/>
@@ -98,14 +98,14 @@
       <circle class="sle-pop" id="sle-wdot" cx="309" cy="262" r="6" fill="#2f6db5"/>
       <line x1="315" y1="267" x2="352" y2="296" stroke="#2f6db5" stroke-width="1.2"/>
       <text x="356" y="300" font-size="13" fill="#2f6db5" font-weight="700">witness <tspan font-style="italic">w</tspan></text>
-      <text x="356" y="316" font-size="11" fill="#5b6675">A model allows it,</text>
-      <text x="356" y="330" font-size="11" fill="#5b6675">the rules forbid it</text>
+      <text x="356" y="317" font-size="12" fill="#5b6675">A model allows it,</text>
+      <text x="356" y="332" font-size="12" fill="#5b6675">the rules forbid it</text>
     </g>
 
     <!-- caption -->
     <g class="sle-cap" id="sle-cap">
       <text id="sle-cap1" x="20" y="30" font-size="17" fill="#1f3a5f" font-weight="700"></text>
-      <text id="sle-cap2" x="20" y="394" font-size="12.5" fill="#5b6675"></text>
+      <text id="sle-cap2" x="20" y="394" font-size="13" fill="#5b6675"></text>
     </g>
   </svg>
   <button class="sle-replay" type="button">Replay</button>
@@ -128,13 +128,33 @@
     witness:['Silent error: the answer stays the same', 'SilentOR finds a witness: a plan the AI model allows but the rules forbid.']
   };
 
+  function setCap2(text) {
+    while (cap2.firstChild) cap2.removeChild(cap2.firstChild);
+    var lines = [text];
+    if (text.length > 78) {
+      var k = text.indexOf(', ');
+      if (k > 20 && k < text.length - 15) { lines = [text.slice(0, k + 1), text.slice(k + 2)]; }
+      else {
+        var mid = Math.floor(text.length / 2), a = text.lastIndexOf(' ', mid), b = text.indexOf(' ', mid);
+        k = (b !== -1 && (a === -1 || b - mid < mid - a)) ? b : a;
+        lines = [text.slice(0, k), text.slice(k + 1)];
+      }
+    }
+    lines.forEach(function (t, n) {
+      var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      ts.setAttribute('x', '20');
+      ts.setAttribute('y', String(lines.length === 1 ? 394 : 380 + n * 17));
+      ts.textContent = t;
+      cap2.appendChild(ts);
+    });
+  }
   function on(el, yes) { el.classList.toggle('on', !!yes); }
   function popAll(group, yes) { group.querySelectorAll('.sle-pop').forEach(function (p) { on(p, yes); }); }
   function caption(key, animate) {
-    if (!animate) { cap1.textContent = captions[key][0]; cap2.textContent = captions[key][1]; cap.style.opacity = 1; return; }
+    if (!animate) { cap1.textContent = captions[key][0]; setCap2(captions[key][1]); cap.style.opacity = 1; return; }
     cap.style.opacity = 0;
     timers.push(setTimeout(function () {
-      cap1.textContent = captions[key][0]; cap2.textContent = captions[key][1]; cap.style.opacity = 1;
+      cap1.textContent = captions[key][0]; setCap2(captions[key][1]); cap.style.opacity = 1;
     }, 350));
   }
   function reset() {
