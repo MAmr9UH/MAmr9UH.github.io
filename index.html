@@ -89,7 +89,7 @@
       <h3>QUBO Optimization for Nuclear Reactor Fuel Loading</h3>
       <p class="by">NSF Research Experience for Teachers, with Prof. Lei Fan · Summer 2025</p>
       <p class="stat">0 same-type neighbours with λ = 1.5</p>
-      <p><strong>TL;DR:</strong> A reactor core is reloaded with fresh, once-burned and twice-burned fuel, and placing the same type side by side can create local power peaks. I modeled a full 193-assembly core (356 neighbouring pairs, 579 binary variables) as a QUBO and solved it with simulated annealing.</p>
+      <p><strong>TL;DR:</strong> In the summer 2025 RET program, I modeled a 37-cell core as a QUBO and solved it with simulated annealing. I later scaled it to a full 193-assembly core (356 neighbouring pairs, 579 binary variables).</p>
       <details class="more-details"><summary>More</summary><p>The penalty weight decided the outcome. With λ = 1.5, annealing reached a layout with no same-type neighbours, which is optimal because the count cannot go below zero. With λ = 5, it froze at 29 same-type pairs, because leaving a valid layout cost too much. A second fuel mix (49 / 72 / 72) also reached zero. Same-type adjacency is a simplified stand-in for power peaking.</p></details>
       <p class="by"><strong>Also taught as:</strong> a high school lesson on matrices and quantum computing, Aldine ISD (2026) · <a class="watch-link" href="teaching.html">Watch (1 min) ▶</a></p>
     </div>
