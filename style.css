@@ -100,7 +100,7 @@ h3 a:hover{color:var(--accent);text-decoration:underline}
   .entry.featured-project .animation-fig{max-width:560px}
 }
 
-.entry.cloudathon-project{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.entry.cloudathon-project{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:36px;align-items:start}
 .entry.cloudathon-project .fig{width:100%;aspect-ratio:2048/1145;border:0;border-radius:0;background:transparent}
 @media(max-width:1050px){
   .entry.cloudathon-project{grid-template-columns:1fr;gap:20px}
