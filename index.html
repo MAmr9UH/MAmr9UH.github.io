@@ -85,8 +85,8 @@
       <p class="by"><em>When Flexible Data Center Loads Strain Interior-Point Solvers: Learning to Warm-Start Optimal Power Flow</em></p>
       <p class="by">Mohamed, A., Murphy, M. P., and Tsekos, N. · <em>Manuscript in preparation</em></p>
       <p class="stat">3.23% lower cost, ~15× more iterations</p>
-      <p><strong>TL;DR:</strong> Flexible data centers are often studied for the money they save. I study what they do to the solver. I built an interior-point solver for DC optimal power flow, compared Cholesky with conjugate-gradient (CG) methods, and validated it against HiGHS. On the IEEE 14- and 30-bus systems, making 50% of a data center's load flexible cut generation cost by 3.23%, but Cholesky broke down and preconditioned CG needed about 15× more inner iterations.</p>
-      <p>I'm currently studying whether Gurobi and HiGHS also slow down on larger grids with Google data-center traces, and whether predicting the binding constraints from past solves can speed them up. A final check will keep every schedule within physical limits.</p>
+      <p><strong>TL;DR:</strong> Flexible data centers are often studied for the money they save. I study what they do to the solver. I built an interior-point solver for DC optimal power flow, validated it against HiGHS, and compared two ways of solving its linear systems: Cholesky factorization and preconditioned conjugate gradient (PCG). On the IEEE 14- and 30-bus systems, making 50% of a data center's load flexible cut generation cost by 3.23%. But Cholesky broke down, and PCG needed about 15× more inner iterations, because one daily energy limit ties all 24 hours together.</p>
+      <p>I'm now testing whether Gurobi and HiGHS also slow down on larger grids with Google data-center traces, and whether predicting the binding constraints from past solves can speed them up. A final check keeps every schedule within physical limits.</p>
     </div>
   </article>
 
